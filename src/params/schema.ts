@@ -62,9 +62,41 @@ export const schema = {
       maxDpr: num('Max pixel ratio', 1, 3, 0.25, 2),
     },
   },
+  shore: {
+    label: 'Shore',
+    expanded: true,
+    params: {
+      // Palette: pure coloured ASCII glyphs on a near-black canvas. Follows the clock by default.
+      timeClock: bool('Colours follow the clock', true),
+      background: color('Canvas colour', '#040507'),
+      colDeep: color('Deep water', '#1a5c70'),
+      colTeal: color('Surf teal', '#3badb3'),
+      colAqua: color('Surf aqua', '#86e3dc'),
+      colFoam: color('Foam white', '#f6fafa'),
+      colSand: color('Dry sand', '#d6a36a'),
+      colWetSand: color('Wet sand', '#30271e'),
+      // Coastline layout & seabed bathymetry
+      shorePos: num('Shoreline position', 0.25, 0.85, 0.01, 0.62),
+      shoreAngle: num('Shoreline angle (deg)', -65, 65, 1, -30),
+      coastCusps: num('Beach cusps', 0, 1.5, 0.05, 0.95),
+      sandbar: num('Offshore sandbar', 0, 1, 0.02, 0.6),
+      // Incoming wave trains & fluid behaviour
+      wavePeriod: num('Wave period (s)', 4, 18, 0.2, 8.6),
+      waveHeight: num('Wave strength', 0.2, 1.8, 0.02, 0.85),
+      waveAngle: num('Wave peel angle', -1, 1, 0.05, 0.35),
+      friction: num('Beach friction', 0.2, 3, 0.05, 1.25),
+      // Advected foam, Worley cellular lace and wet sand
+      foamGen: num('Foam generation', 0.2, 2, 0.02, 0.96),
+      foamLace: num('Cellular lace breakup', 0, 1, 0.01, 0.76),
+      foamLife: num('Surf foam linger (s)', 2, 24, 0.5, 9.2),
+      dryTime: num('Sand dry time (s)', 3, 45, 0.5, 18),
+      waterGlow: num('Water & swell glow', 0, 1.4, 0.02, 0.84),
+      sandBrightness: num('Dry sand glow', 0, 1.4, 0.02, 1.08),
+      clickPulse: num('Click wave strength', 0.2, 2.5, 0.05, 1.1),
+    },
+  },
   koi: {
     label: 'Koi',
-    expanded: true,
     params: {
       count: num('Count', 0, 150, 1, 77),
       sizeMin: num('Size min', 0.3, 2.5, 0.01, 0.7),

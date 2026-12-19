@@ -49,6 +49,8 @@ src/
     colors.ts         cached hex-to-RGB parsing
   scenes/
     index.ts          the scene registry (the order the name button cycles through)
+    shore.ts          the Shore scene (default): pure-ASCII top-down waves, foam and wet sand
+    shore-palette.ts  the Shore's colours through the day (keyframes)
     pond.ts           the Pond scene: koi movement, feeding, drawing
     meadow.ts         the Meadow scene (night): fireflies, field, sky
     meadow-sky.ts     the Meadow's colours through the day (keyframes)
@@ -160,6 +162,37 @@ These keep a new tab instant even on older laptops:
 - **Pause when hidden.**
 
 Tune > Performance shows frames per second, cells drawn and animal count.
+
+## How the shore works
+
+See the header comment in `src/scenes/shore.ts`. In short:
+
+- **Pure ASCII on dark.** Unlike the Meadow's background gradient, the Shore draws every layer—deep
+  ocean swells, breaking surf, cellular foam lace, dark wet sand and warm stippled dry sand—solely
+  as coloured glyphs (alpha-0 tile backgrounds) on a near-black canvas, using the luminance ramp
+  ` .:~+ox0O8@`.
+- **2D Shallow-Water physics.** A positivity-preserving staggered-grid Saint-Venant solver runs on a
+  128×84 coast-aligned grid (periodic along the shore, with an absorbing wave-maker sponge at the
+  deep boundary). Seabed bathymetry slopes from deep water over an undulating offshore sandbar
+  (`Offshore sandbar`) and inner trough up onto a cusped beach face (`Beach cusps`). Deep-water
+  friction is near zero so swells travel cleanly and shoal naturally, ramping up as `1 / h²` in thin
+  swash so water decelerates gently and drains back down as real backwash. On `enter()`, a brief
+  warm-up pass pre-simulates ~20 s so the shore opens mid-tide.
+- **Velocity-advected foam and Worley cellular lace.** Foam density and foam age are semi-Lagrangian
+  advected by the 2D water velocity field `(vx, vy)`. Foam is physically generated at steep breaking
+  crests (both over the offshore sandbar and inner surf), at backwash-vs-bore collisions (strong
+  negative divergence), and along the shallow swash lip. Floating foam lingers behind waves across
+  the surf zone (`Surf foam linger`), and as it ages a precomputed seamless 128×128 Worley/Voronoi
+  (`F2 - F1`) ridge texture breaks dense whitewater (`@ 8 O 0`) into crisp sea-glass reticulated
+  cellular lace (`x o + ~ : .`).
+- **3D slope shading and wet sand.** Water surface elevation gradients darken the steep front trough
+  ahead of incoming crests and light the back slopes and shallow turquoise crests. Sand wetted by
+  real run-up drops dark behind the receding water and slowly dries (`Sand dry time`) back into warm
+  stippled dry sand. Clicking injects a physical wave height and momentum pulse directly into the
+  2D grid.
+- **Colours follow the clock** (on by default). Keyframes in `src/scenes/shore-palette.ts` keep the
+  canvas near-black while shifting glyph hues smoothly through moonlit night, dawn, muted sea-glass
+  daylight and golden hour.
 
 ## How the koi work
 

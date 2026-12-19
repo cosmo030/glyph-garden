@@ -6,6 +6,24 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Shore scene** (now the default view for new users): a calm, top-down aerial view of ocean waves
+  reaching a diagonal beach shoreline, driven by a real 2D Shallow-Water (Saint-Venant) fluid
+  simulation and rendered purely as coloured ASCII characters on a near-black canvas (` .:~+ox0O8@`
+  for surf and foam, stippled grain for dry sand). Wave sets roll over a gently sloping seabed with
+  organic beach cusps and an undulating offshore sandbar, generating whitewater crests, colliding
+  backwash ridges, and velocity-advected surf-zone foam that drifts behind the waves and breaks into
+  Worley cellular lace while leaving a dark wet-sand trench that slowly dries back into warm
+  stippled sand. Clicking injects a physical wave pulse into the water. Colours follow the time of
+  day by default (moonlit silver-teal at night, sea-glass aqua and warm bronze sand by day,
+  golden-hour amber at sunset), with a full Tune group (`Shore`) to customise everything.
+
+### Changed
+
+- Shore is now first in the scene registry (`Shore`, `Pond`, `Meadow`), so new installations open on
+  the Shore until another scene is chosen. Existing saved scene picks are preserved.
+
 ## [0.4.0] - 2026-11-18
 
 ### Added
