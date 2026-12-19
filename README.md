@@ -1,7 +1,8 @@
 # Glyph Garden
 
-A browser new-tab page where animals made of keyboard characters live in habitats that change with
-the time of day. Right now there is a koi pond: click to feed the koi.
+A browser new-tab page where calm scenes and animals made of keyboard characters live in habitats
+that change with the time of day. Click to send a wave along the shore, feed the koi, or tap the
+fireflies.
 
 Every animal is drawn as a grid of small tiles, each holding a character like `#`, `%` or `/`.
 The koi swim like real fish: their body bends along the path they take, a swimming wave runs from
@@ -17,8 +18,13 @@ Works in Chrome, Brave, Edge and other Chromium browsers, and in Firefox.
 ## Features
 
 - **Scenes**: each habitat is a scene with its own creatures, look and greeting lines. Click the scene
-  name at the bottom left, or press the left and right arrow keys, to step through the Pond and the
-  Meadow. The scene you pick is remembered.
+  name at the bottom left, or press the left and right arrow keys, to step through the Shore, the
+  Pond and the Meadow. The scene you pick is remembered.
+- **Shore** (default): a calm, top-down view of ocean waves reaching a diagonal beach shoreline,
+  drawn purely from coloured ASCII characters on a dark canvas. Slow swells peel gently along the
+  coast, break into lacy white-and-aqua seafoam, and leave a dark wet-sand strip that slowly dries
+  back into warm stippled sand. Colours shift with the clock from moonlit night to warm golden hour.
+  Click anywhere to send a gentle wave toward that stretch of shore.
 - **Night meadow**: a clear, starry sky over rolling hills and a field that runs to the horizon, with
   gusts of wind rolling through the grass and now and then a shooting star. The sky follows the
   clock (dusk, deep night, a warm line before dawn), the stars and a faint Milky Way drift slowly, and

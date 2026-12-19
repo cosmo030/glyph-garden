@@ -52,7 +52,7 @@ const save = async (path, png) => {
 };
 /** Shows the named scene, stepping with the real arrow key (the page remembers the last scene it showed). */
 const toScene = async (name) => {
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 6; i++) {
     if ((await page.eval(`document.querySelector('.habitat-name').textContent`)).includes(name)) break;
     await page.key('ArrowRight');
     await page.sleep(400);
@@ -73,6 +73,7 @@ async function waitForFlashes(min) {
 try {
   // 1. Pond
   await load(1280, 800, '2026-11-15T16:20:00');
+  await toScene('pond');
   await page.sleep(3000);
   await save(join(shots, '01-pond.png'), await page.screenshot());
 
